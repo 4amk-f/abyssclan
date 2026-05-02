@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ABYSS CLAN | CS2</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #050505;
+            --primary: #bc13fe;
+            --secondary: #ff00ff;
+            --text: #ffffff;
+            --card-bg: rgba(20, 20, 20, 0.8);
+            --glow: 0 0 15px rgba(188, 19, 254, 0.6);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: default;
+        }
+
+        body {
+            background: radial-gradient(circle at center, #1a0033 0%, #050505 100%);
+            color: var(--text);
+            font-family: 'Rajdhani', sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        h1, h2, h3, .futuristic {
+            font-family: 'Orbitron', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.8);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--primary);
+        }
+
+        nav button {
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: var(--text);
+            padding: 8px 20px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.8rem;
+        }
+
+        nav button:hover, nav button.active {
+            background: var(--primary);
+            box-shadow: var(--glow);
+        }
+
+        /* Sections */
+        .section {
+            display: none;
+            padding: 60px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        .section.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Home */
+        #home {
+            text-align: center;
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, #fff, var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 10px var(--primary));
+        }
+
+        .hero-sub {
+            font-size: 1.5rem;
+            max-width: 600px;
+            color: #ccc;
+            margin-bottom: 40px;
+        }
+
+        .cta-btn {
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: white;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: 0.4s;
+        }
+
+        .cta-btn:hover {
+            background: var(--primary);
+            box-shadow: 0 0 30px var(--primary);
+        }
+
+        /* XP Panel & Password */
+        .auth-container {
+            text-align: center;
+            max-width: 400px;
+            margin: 100px auto;
+            padding: 40px;
+            background: var(--card-bg);
+            border: 1px solid var(--primary);
+            box-shadow: var(--glow);
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 20px 0;
+            background: #111;
+            border: 1px solid var(--primary);
+            color: white;
+            text-align: center;
+            outline: none;
+        }
+
+        /* Player Grid */
+        .controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .player-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .player-card {
+            background: var(--card-bg);
+            border-left: 4px solid var(--primary);
+            padding: 20px;
+            position: relative;
+            transition: 0.3s;
+            border-radius: 4px;
+        }
+
+        .player-card:hover {
+            transform: scale(1.05);
+            background: rgba(40, 40, 40, 0.9);
+            box-shadow: var(--glow);
+        }
+
+        .xp-val {
+            font-size: 2rem;
+            color: var(--secondary);
+            font-weight: bold;
+        }
+
+        .xp-btn {
+            margin-top: 10px;
+            padding: 5px 10px;
+            background: transparent;
+            border: 1px solid var(--secondary);
+            color: var(--secondary);
+            cursor: pointer;
+            font-size: 0.7rem;
+        }
+
+        /* Rules */
+        .rules-list {
+            background: var(--card-bg);
+            padding: 40px;
+            border: 1px solid var(--primary);
+        }
+
+        .rule-item {
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #333;
+        }
+
+        .rule-item h3 { color: var(--primary); font-size: 1.1rem; }
+
+        /* News */
+        .news-form { margin-bottom: 40px; }
+        .news-card {
+            background: var(--card-bg);
+            padding: 20px;
+            margin-bottom: 20px;
+            border-top: 2px solid var(--primary);
+        }
+        .news-date { font-size: 0.8rem; color: #888; }
+
+        @media (max-width: 768px) {
+            .hero-title { font-size: 2.5rem; }
+            .player-grid { grid-template-columns: 1fr 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <button onclick="showSection('home')" id="btn-home" class="active">HOME</button>
+    <button onclick="showSection('xp')" id="btn-xp">XP PANEL</button>
+    <button onclick="showSection('rules')" id="btn-rules">RULES</button>
+    <button onclick="showSection('news')" id="btn-news">NEWS</button>
+</nav>
+
+<!-- HOME SECTION -->
+<section id="home" class="section active">
+    <h1 class="hero-title">ABYSS CLAN</h1>
+    <p class="hero-sub">Харанхуйгаас хүч төрнө. ABYSS бол зүгээр нэг клан биш — энэ бол ноёрхол.</p>
+    <button class="cta-btn" onclick="showSection('xp')">XP PANEL ОРОХ</button>
+</section>
+
+<!-- XP SECTION -->
+<section id="xp" class="section">
+    <div id="password-gate" class="auth-container">
+        <h2 class="futuristic">RESTRICTED ACCESS</h2>
+        <input type="password" id="pass-input" placeholder="PASSWORD ENTER...">
+        <button class="cta-btn" onclick="checkPassword()">UNLOCK</button>
+    </div>
+
+    <div id="xp-content" style="display: none;">
+        <h2 class="futuristic" style="margin-bottom: 20px;">PLAYER XP RANKING</h2>
+        <div class="controls">
+            <input type="text" id="new-player-name" placeholder="Тоглогчийн нэр" style="width: 200px; margin: 0;">
+            <button class="cta-btn" style="padding: 10px 20px;" onclick="addPlayer()">НЭМЭХ</button>
+        </div>
+        <div class="player-grid" id="player-grid"></div>
+    </div>
+</section>
+
+<!-- RULES SECTION -->
+<section id="rules" class="section">
+    <h2 class="futuristic" style="margin-bottom: 30px;">ABYSS SERVER RULES 🔥</h2>
+    <div class="rules-list">
+        <div class="rule-item"><h3>Respect Everyone</h3><p>Бусдыг хүндэл. Доромжлох, ялгаварлах, хэрүүл өдөхийг хориглоно.</p></div>
+        <div class="rule-item"><h3>No Toxic Behavior</h3><p>Хэт токсик, багийн уур амьсгал эвдсэн үйлдэл гаргахгүй.</p></div>
+        <div class="rule-item"><h3>No Spam / Flood</h3><p>Спам, давталттай мессеж бичихгүй.</p></div>
+        <div class="rule-item"><h3>No NSFW Content</h3><p>18+ контент хориглоно.</p></div>
+        <div class="rule-item"><h3>No Cheating / Exploits</h3><p>Hack, cheat ашиглах хориотой.</p></div>
+        <div class="rule-item" style="border: none;">
+            <h3 style="color: #ff4444;">⚠️ Шийтгэл:</h3>
+            <p>Warning → Mute → Kick → Ban</p>
+        </div>
+    </div>
+</section>
+
+<!-- NEWS SECTION -->
+<section id="news" class="section">
+    <h2 class="futuristic" style="margin-bottom: 30px;">CLAN NEWS</h2>
+    <div class="news-form auth-container" style="margin: 0 0 40px 0; max-width: 100%;">
+        <input type="text" id="news-title" placeholder="Гарчиг...">
+        <textarea id="news-body" style="width: 100%; height: 100px; background: #111; border: 1px solid var(--primary); color: white; padding: 10px; font-family: inherit; outline: none;" placeholder="Мэдээний агуулга..."></textarea>
+        <button class="cta-btn" style="margin-top: 10px;" onclick="addNews()">НИЙТЛЭХ</button>
+    </div>
+    <div id="news-container"></div>
+</section>
+
+<script>
+    const INITIAL_PLAYERS = [
+        {name:"Shie", xp:90}, {name:"F", xp:100}, {name:"LEVINHO", xp:90}, {name:"SIEDAA", xp:90},
+        {name:"AYANO", xp:90}, {name:"RAIYZOO", xp:90}, {name:"LUKAS", xp:90}, {name:"QKORA", xp:90},
+        {name:"KYOMU", xp:90}, {name:"FERRARI", xp:110}, {name:"MIRA", xp:90}, {name:"DEVA", xp:95},
+        {name:"EINER", xp:90}, {name:"XEKKU", xp:110}, {name:"SOLACENE", xp:90}, {name:"ELITE", xp:90},
+        {name:"HINakk", xp:110}, {name:"FULLTIME", xp:90}, {name:"JEZO", xp:110}, {name:"ZOLDERS", xp:90},
+        {name:"SANCHIR", xp:90}, {name:"UREE", xp:100}, {name:"ZUDNII TUNGAA", xp:95}, {name:"AYANAE", xp:90},
+        {name:"MR MONESY", xp:90}, {name:"MIKASA", xp:90}, {name:"WYLIELZGN", xp:90}, {name:"MOMOSHIKI", xp:90},
+        {name:"WONDERCE", xp:90}, {name:"CHOBA", xp:100}, {name:"JIDU", xp:90}, {name:"KENYA", xp:90},
+        {name:"DESIRED", xp:90}, {name:"RRUUJI", xp:90}, {name:"SILENT", xp:90}, {name:"ESSITO", xp:90},
+        {name:"BLANK", xp:90}, {name:"ULAAN MAX", xp:90}, {name:"27", xp:90}, {name:"WARU YORAZ", xp:90},
+        {name:"ABYSS F", xp:90}, {name:"TENKUZ", xp:90}, {name:"SOMEBODY", xp:90}, {name:"DOWN", xp:110},
+        {name:"YESELINE", xp:90}, {name:"LEE", xp:110}, {name:"SYQOO", xp:90}, {name:"3XS", xp:90},
+        {name:"SPE", xp:90}, {name:"ZETAX", xp:110}, {name:"SEVQ", xp:90}, {name:"TEMVVJIN", xp:90},
+        {name:"WALTERWHITE", xp:90}, {name:"KOU", xp:90}, {name:"ONE", xp:90}, {name:"VVLEN", xp:90},
+        {name:"MUNKHUU", xp:90}, {name:"SEXY2K", xp:90}, {name:"-1", xp:90}, {name:"KA6", xp:90},
+        {name:"UUMBEK", xp:90}, {name:"KILLUA", xp:90}
+    ];
+
+    let players = JSON.parse(localStorage.getItem('abyss_players')) || INITIAL_PLAYERS;
+    let news = JSON.parse(localStorage.getItem('abyss_news')) || [];
+
+    function showSection(id) {
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        document.getElementById('btn-' + id).classList.add('active');
+    }
+
+    function checkPassword() {
+        const pass = document.getElementById('pass-input').value;
+        if(pass === "0527") {
+            document.getElementById('password-gate').style.display = 'none';
+            document.getElementById('xp-content').style.display = 'block';
+            renderPlayers();
+        } else {
+            alert("БУРУУ НУУЦ ҮГ!");
+        }
+    }
+
+    function renderPlayers() {
+        const grid = document.getElementById('player-grid');
+        grid.innerHTML = '';
+        players.sort((a,b) => b.xp - a.xp).forEach((p, index) => {
+            const card = document.createElement('div');
+            card.className = 'player-card';
+            card.innerHTML = `
+                <div class="futuristic" style="font-size: 0.9rem; color: #888;">#${index + 1}</div>
+                <div class="futuristic" style="margin: 5px 0;">${p.name}</div>
+                <div class="xp-val" id="xp-${index}">${p.xp} <span style="font-size: 0.8rem;">XP</span></div>
+                <button class="xp-btn" onclick="addXP(${index})">+10 XP</button>
+            `;
+            grid.appendChild(card);
+        });
+    }
+
+    function addXP(index) {
+        players[index].xp += 10;
+        saveData();
+        renderPlayers();
+    }
+
+    function addPlayer() {
+        const nameInput = document.getElementById('new-player-name');
+        if(nameInput.value) {
+            players.push({name: nameInput.value, xp: 90});
+            nameInput.value = '';
+            saveData();
+            renderPlayers();
+        }
+    }
+
+    function addNews() {
+        const title = document.getElementById('news-title').value;
+        const body = document.getElementById('news-body').value;
+        if(title && body) {
+            const item = { title, body, date: new Date().toLocaleString() };
+            news.unshift(item);
+            document.getElementById('news-title').value = '';
+            document.getElementById('news-body').value = '';
+            saveData();
+            renderNews();
+        }
+    }
+
+    function renderNews() {
+        const container = document.getElementById('news-container');
+        container.innerHTML = news.map(n => `
+            <div class="news-card">
+                <div class="news-date">${n.date}</div>
+                <h3 class="futuristic">${n.title}</h3>
+                <p style="margin-top: 10px; color: #ccc;">${n.body}</p>
+            </div>
+        `).join('');
+    }
+
+    function saveData() {
+        localStorage.setItem('abyss_players', JSON.stringify(players));
+        localStorage.setItem('abyss_news', JSON.stringify(news));
+    }
+
+    // Initial Render
+    renderNews();
+</script>
+
+</body>
+</html>
